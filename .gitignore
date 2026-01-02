@@ -1,0 +1,49 @@
+# ESPHome Project - Secrets and Build Files
+
+# CRITICAL: Never commit actual secrets!
+secrets.yaml
+
+# Backup/test directories with potential sensitive data
+bkshit/
+
+# ESPHome build directory
+.esphome/
+*.bin
+*.elf
+*.map
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Backup files
+*.backup
+*.bak
+*.old
+*~
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Log files
+*.log
+
+# OS generated files
+Thumbs.db
+.Spotlight-V100
+.Trashes
+
+# Keep example secrets file
+!secrets.yaml.example

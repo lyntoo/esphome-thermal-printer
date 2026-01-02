@@ -2,7 +2,9 @@
 
 ![Home Assistant](homeassistant%20logo.png)
 
-A complete ESPHome-based thermal printer integration for Home Assistant with 20+ custom actions for printing text, QR codes, barcodes, ASCII art, and more.
+A complete ESPHome-based thermal printer integration for Home Assistant with **25+ custom actions** for printing text, QR codes, barcodes, ASCII art, and more.
+
+> 📢 **Community Discussion:** [Home Assistant Forum Thread](https://community.home-assistant.io/t/fully-esphome-ttl-thermal-printer/904742)
 
 ## 🎯 Features
 
@@ -39,19 +41,45 @@ Print weather reports with ASCII art icons for:
 ## 🔧 Hardware
 
 ### Components
-- **ESP32-S3 DevKit-C-1** - Main controller
-- **58mm Thermal Printer** - ESC/POS compatible thermal printer
+
+#### Microcontroller Options
+- **Waveshare ESP32-S3-Zero** (recommended)
+- **ESP32-C3 Super Mini** (alternative)
+- **ESP32-S3 DevKit-C-1** (used in this build)
+
+#### Thermal Printer
+- **Size**: 58mm embedded thermal printer
+- **Speed**: 60mm/s print speed
+- **Power**: TTL DC 5-9V
+- **Protocol**: ESC/POS commands
+- **Interface**: Serial/UART communication
+
+#### Additional Components
 - **NeoPixel RGB LED** - Status indicator (GPIO21)
+- **USB Type-C** - Power and programming (screwable port recommended)
+- **Wiring & Shrink Tube** - For clean assembly
 
 ### Connections
-- **UART TX** (GPIO1) → Printer RX
-- **UART RX** (GPIO2) → Printer TX
-- **RTS Control** (GPIO10) → Printer ready signal
-- **NeoPixel LED** (GPIO21) → Status indicator
+
+#### Serial Communication (UART)
+- **GPIO1 (TX)** → Printer RX (sends commands)
+- **GPIO2 (RX)** → Printer TX (receives status)
+- **GPIO3** → DTR/RST control signals (optional)
+- **GPIO10** → RTS ready signal (optional)
 - **Baud Rate**: 9600, 8N1
 
+#### Power & LED
+- **5V** → Printer power (from USB-C)
+- **GND** → Common ground
+- **GPIO21** → NeoPixel RGB LED (status indicator)
+
+### Power Supply
+- **Input**: USB Type-C (5V)
+- **Printer**: 5-9V DC (supplied from USB 5V)
+- **Current**: ~2A recommended for reliable operation
+
 ### Wiring Diagram
-See `pic/direct wiring board.jpg` for wiring reference.
+See `pic/direct wiring board.jpg` for detailed wiring reference and assembly photos in `/pic` directory.
 
 ## 📦 Installation
 
@@ -64,7 +92,7 @@ See `pic/direct wiring board.jpg` for wiring reference.
 
 #### Clone or Download
 ```bash
-git clone https://github.com/YOUR_USERNAME/esphome-thermal-printer.git
+git clone https://github.com/lyntoo/esphome-thermal-printer.git
 cd esphome-thermal-printer
 ```
 
@@ -320,6 +348,22 @@ script:
 - Consider network segmentation for IoT devices
 - Use static IPs for reliable operation
 
+## ⚠️ Important Notes
+
+### ASCII Art Alignment
+Some ASCII art logos may appear slightly misaligned due to ESC/POS command specifications and character spacing. This is normal behavior and depends on your specific printer model's character set implementation.
+
+### Customization
+The YAML configuration includes comments marked with `# change me` throughout the code. These indicate values you may want to customize for your specific setup:
+- Text formatting defaults
+- Line spacing preferences
+- ASCII art positioning
+- Barcode dimensions
+- QR code sizing
+
+### Printer Compatibility
+While this project uses ESC/POS commands (industry standard), some printers may have slight variations in command implementation. Test all functions with your specific printer model and adjust timing/commands if needed.
+
 ## 🐛 Troubleshooting
 
 ### Printer Not Responding
@@ -359,6 +403,29 @@ Contributions welcome! Please:
 3. Test your changes thoroughly
 4. Submit a pull request
 
+## 💬 Community
+
+### Forum Discussion
+Join the conversation on the Home Assistant Community Forum:
+- 📢 [ESPHome TTL Thermal Printer Thread](https://community.home-assistant.io/t/fully-esphome-ttl-thermal-printer/904742)
+- Share your builds, ask questions, and help others
+- Request new features or report issues
+
+### Feature Requests
+Community members have expressed interest in:
+- Monochrome bitmap printing from Home Assistant
+- Image conversion and dithering support
+- Custom font support
+- Additional barcode formats
+
+Feel free to contribute implementations of these features!
+
+### Showcase Your Build
+Built this project? Share your experience:
+- Post photos in the forum thread
+- Share automation ideas
+- Document your custom modifications
+
 ## 📄 License
 
 This project is provided as-is for educational and personal use.
@@ -368,6 +435,7 @@ This project is provided as-is for educational and personal use.
 - Built with [ESPHome](https://esphome.io/)
 - Designed for [Home Assistant](https://home-assistant.io/)
 - ESC/POS protocol reference
+- Community feedback and testing
 
 ## 📧 Support
 
